@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 04: Định danh (Naming) — Mô phỏng theo bài giảng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <!-- Compact Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="3" r="1.6" fill="currentColor"></circle>
+            <circle cx="21" cy="12" r="1.6" fill="currentColor"></circle>
+            <circle cx="12" cy="21" r="1.6" fill="currentColor"></circle>
+            <circle cx="3" cy="12" r="1.6" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Bài thực hành 04 · Định danh (Naming)</h1>
+          <p class="brand-sub">Không gian tên phẳng · 4 nút mạng (3, 9, 17, 25) · Quản lý ô tô kết nối</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill" id="live-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="live-status-text">4 nút · 5 ô tô · 0 lần di chuyển</span>
+        </span>
+
+        <button type="button" class="btn btn-accent" id="btn-run-req3">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+          <span>Chạy Yêu cầu 3</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-reset" aria-label="Đặt lại trạng thái ban đầu">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span class="hide-sm">Đặt lại</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btn-theme-toggle" aria-label="Chuyển đổi giao diện Sáng / Tối" aria-pressed="false">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- Main 2-Column Workspace (Above-the-fold focus!) -->
+    <section class="workspace-grid">
+      <!-- Left: Lecture-Faithful Interactive SVG Simulation Stage -->
+      <section class="panel stage-panel" aria-label="Mô phỏng trực quan 5 phương pháp định danh theo bài giảng">
+        <!-- 5 Lecture Method Tabs -->
+        <div class="method-tabs" role="tablist" aria-label="Chọn phương pháp mô phỏng">
+          <button type="button" role="tab" class="mtab active" aria-selected="true" data-sim="broadcast">
+            <span class="mtab-num">1</span>
+            <span>Quảng bá / Nhóm</span>
+          </button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-sim="forwarding">
+            <span class="mtab-num">2</span>
+            <span>Con trỏ chuyển tiếp</span>
+          </button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-sim="home">
+            <span class="mtab-num">3</span>
+            <span>Home-based</span>
+          </button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-sim="chord">
+            <span class="mtab-num">4</span>
+            <span>DHT – Chord</span>
+          </button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-sim="hierarchical">
+            <span class="mtab-num">5</span>
+            <span>Phân cấp (Tree)</span>
+          </button>
+        </div>
+
+        <!-- Concise Principle Bar (1-line lecture rule + quick sub-toggle for Broadcast vs Multicast) -->
+        <div class="principle-bar">
+          <div class="principle-text">
+            <strong id="principle-title">Phương pháp Quảng bá / Nhóm (ARP)</strong>
+            <span id="principle-desc">B1: Gửi định danh qua mạng → B2: Nút khớp trả về địa chỉ → B3: Nhận ánh xạ.</span>
+          </div>
+          <div class="principle-controls">
+            <div class="mini-toggle hidden" id="bm-toggle" role="group" aria-label="Chọn Quảng bá hoặc Gửi nhóm">
+              <button type="button" class="mini-btn active" data-bm="broadcast" aria-pressed="true">Broadcast (4 nút)</button>
+              <button type="button" class="mini-btn" data-bm="multicast" aria-pressed="false">Multicast (2 nút)</button>
+            </div>
+            <button type="button" class="btn btn-replay" id="btn-run-active-method">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              <span>Mô phỏng tìm kiếm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG Canvas -->
+        <div class="svg-stage">
+          <svg id="lecture-svg" viewBox="0 0 780 390" role="img" aria-label="Sơ đồ mô phỏng phương pháp định danh theo bài giảng"></svg>
+        </div>
+
+        <!-- Concise Step-by-Step Result Footer -->
+        <div class="trace-box" aria-live="polite">
+          <div class="trace-top">
+            <div class="contacted-strip" id="contacted-strip"></div>
+            <div class="trace-badges" id="trace-badges"></div>
+          </div>
+          <ol class="trace-list mono" id="trace-steps"></ol>
+        </div>
+      </section>
+
+      <!-- Right: Concise Unified Controls (YC 1 + YC 2) -->
+      <aside class="panel controls-panel" aria-label="Điều khiển ô tô và tham số tìm kiếm">
+        <!-- Section 1: Car Fleet & 1-Click Move (Req 1) -->
+        <div class="ctrl-block">
+          <div class="block-head">
+            <h2 class="block-title">1. Ô tô &amp; Di chuyển (YC 1)</h2>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-open-add-modal">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Thêm xe</span>
+            </button>
+          </div>
+
+          <div class="car-list" id="car-list" role="listbox" aria-label="Chọn ô tô"></div>
+
+          <div class="move-card" id="move-card">
+            <div class="move-card-top">
+              <div>
+                <span class="mono move-car-id" id="move-car-label">CAR-01</span>
+                <span class="move-car-addr mono" id="move-car-addr">10.0.3.101:8080</span>
+              </div>
+              <button type="button" class="btn-link-danger" id="btn-delete-selected" aria-label="Xóa ô tô đang chọn">Xóa</button>
+            </div>
+            <div class="move-route mono" id="move-car-route">Home: Nút 3 · Lộ trình: 3 · Chord: K9 → N9</div>
+            <div class="node-btn-grid" id="move-node-buttons" role="group" aria-label="Di chuyển ô tô tới nút mạng"></div>
+          </div>
+        </div>
+
+        <hr class="ctrl-divider" />
+
+        <!-- Section 2: Query Settings & Compare All (Req 2) -->
+        <div class="ctrl-block">
+          <div class="block-head">
+            <h2 class="block-title">2. Truy vấn &amp; So sánh (YC 2)</h2>
+          </div>
+
+          <div class="field">
+            <label for="lookup-start-node">Nút mạng gửi yêu cầu tìm kiếm (Client)</label>
+            <select id="lookup-start-node" class="input mono">
+              <option value="3">Nút 3 — Hà Nội (ZONE_A)</option>
+              <option value="9">Nút 9 — Hải Phòng (ZONE_A)</option>
+              <option value="17">Nút 17 — Đà Nẵng (ZONE_B)</option>
+              <option value="25">Nút 25 — TP.HCM (ZONE_B)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lookup-multicast-group">Nhóm Multicast (khi chọn Gửi nhóm)</label>
+            <select id="lookup-multicast-group" class="input mono">
+              <option value="">Tự động theo vùng của ô tô</option>
+              <option value="GROUP_NORTH">GROUP_NORTH (Nút 3, 9)</option>
+              <option value="GROUP_SOUTH">GROUP_SOUTH (Nút 17, 25)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-accent btn-full" id="btn-compare-all">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>So sánh cả 5 phương pháp</span>
+          </button>
+
+          <p class="quick-tip">Mẹo: Chọn một nút đích ở mục 1 để di chuyển xe, sau đó bấm từng tab 1–5 bên trái để xem mô phỏng trực tiếp.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Bottom Analytics & Comparison Section (Req 3) -->
+    <section class="panel analytics-panel" aria-label="Bảng và biểu đồ so sánh số nút liên hệ">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">3. Kết quả thực nghiệm &amp; So sánh số nút cần liên hệ (YC 3)</h2>
+          <p class="panel-desc" id="comparison-caption">Nhấn vào bất kỳ phương pháp nào trong bảng để xem lại sơ đồ mô phỏng tương ứng phía trên</p>
+        </div>
+        <div class="segmented" id="scenario-switcher" role="tablist" aria-label="Chế độ biểu đồ so sánh">
+          <button type="button" role="tab" class="seg-btn active" aria-selected="true" data-scenario="current">Hiện tại</button>
+          <button type="button" role="tab" class="seg-btn" aria-selected="false" data-scenario="multi">YC3 · 3 điểm hỏi</button>
+          <button type="button" role="tab" class="seg-btn" aria-selected="false" data-scenario="scaling">YC3 · Theo số bước</button>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="sub-title" id="chart-title">Số nút cần liên hệ theo phương pháp</h3>
+            <span class="mono chart-note">Ít nút hơn = tối ưu hơn</span>
+          </div>
+          <svg id="comparison-chart" viewBox="0 0 640 265" role="img" aria-label="Biểu đồ so sánh số nút liên hệ"></svg>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="chart-head">
+            <h3 class="sub-title">Bảng đối chiếu chi tiết</h3>
+            <span class="mono chart-note">N: Nút mạng · D: Nút thư mục</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Phương pháp</th>
+                  <th scope="col" class="num">Số nút</th>
+                  <th scope="col" class="num">Hops</th>
+                  <th scope="col">Lộ trình liên hệ</th>
+                  <th scope="col">Độ phức tạp</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Modal: Add Car -->
+  <div class="modal-backdrop hidden" id="add-car-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="add-modal-title">Thêm ô tô mới</h2>
+        <button type="button" class="btn btn-icon" id="btn-close-modal" aria-label="Đóng hộp thoại">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="add-car-form" novalidate>
+        <div class="field">
+          <label for="input-car-id">Định danh (duy nhất)</label>
+          <input id="input-car-id" name="car_id" type="text" class="input mono" placeholder="VD: CAR-06" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="input-car-model">Dòng xe</label>
+          <input id="input-car-model" name="model" type="text" class="input" placeholder="VD: VinFast VF9" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="input-car-plate">Biển số</label>
+          <input id="input-car-plate" name="license_plate" type="text" class="input mono" placeholder="VD: 30K-555.66" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="input-car-node">Nút khởi tạo (Home Node)</label>
+          <select id="input-car-node" name="initial_node_id" class="input mono">
+            <option value="3">Nút 3 — Hà Nội (ZONE_A)</option>
+            <option value="9">Nút 9 — Hải Phòng (ZONE_A)</option>
+            <option value="17">Nút 17 — Đà Nẵng (ZONE_B)</option>
+            <option value="25">Nút 25 — TP.HCM (ZONE_B)</option>
+          </select>
+        </div>
+        <div class="form-error hidden" id="add-car-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-modal">Hủy</button>
+          <button type="submit" class="btn btn-accent">Thêm xe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
